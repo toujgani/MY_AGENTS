@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portail Entreprise — Gestion des Dossiers (Démo)</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1f2937;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+      padding: 24px;
+    }
+    h1 {
+      margin-top: 0;
+      color: #0f172a;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-attente { background: #fef3c7; color: #92400e; }
+    .badge-anomalie { background: #fee2e2; color: #991b1b; }
+    .badge-valide { background: #dcfce7; color: #166534; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0 28px;
+    }
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 14px;
+    }
+    th {
+      background: #f8fafc;
+    }
+    .form-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 18px;
+      background: #f9fafb;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    input, select, textarea {
+      width: 100%;
+      box-sizing: border-box;
+      margin-top: 6px;
+      padding: 9px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 16px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #resultat-action {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 6px;
+      display: none;
+      font-size: 14px;
+    }
+    .ok { background: #dcfce7; color: #166534; display: block !important; }
+    .err { background: #fee2e2; color: #991b1b; display: block !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Portail Entreprise — Suivi des Dossiers Clients</h1>
+    <p>Environnement de démonstration local pour tester la lecture de page et la saisie contrôlée par agents IA.</p>
+
+    <h2>Dossiers en cours</h2>
+    <table id="table-dossiers">
+      <thead>
+        <tr>
+          <th>Référence</th>
+          <th>Client</th>
+          <th>Montant (DH)</th>
+          <th>Pièce d'identité</th>
+          <th>RIB</th>
+          <th>Statut</th>
+          <th>Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>DOSSIER-001</td>
+          <td>Société Atlas SARL</td>
+          <td>45 000 DH</td>
+          <td>Reçue</td>
+          <td>Reçu</td>
+          <td><span class="badge badge-attente">En attente</span></td>
+          <td>Prêt pour vérification finale</td>
+        </tr>
+        <tr>
+          <td>DOSSIER-002</td>
+          <td>Maroc Logistics SA</td>
+          <td>128 500 DH</td>
+          <td>Manquante</td>
+          <td>Reçu</td>
+          <td><span class="badge badge-anomalie">Anomalie signalée</span></td>
+          <td>Pièce d'identité manquante</td>
+        </tr>
+        <tr>
+          <td>DOSSIER-003</td>
+          <td>TechNord Consulting</td>
+          <td>-1 200 DH</td>
+          <td>Reçue</td>
+          <td>Manquant</td>
+          <td><span class="badge badge-attente">En attente</span></td>
+          <td>Montant négatif incohérent + RIB manquant</td>
+        </tr>
+        <tr>
+          <td>DOSSIER-004</td>
+          <td>Horizon BTP</td>
+          <td>82 000 DH</td>
+          <td>Reçue</td>
+          <td>Reçu</td>
+          <td><span class="badge badge-valide">Validé</span></td>
+          <td>Dossier complet</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="form-box">
+      <h2>Mise à jour contrôlée d'un dossier</h2>
+      <label for="reference">Référence du dossier</label>
+      <input id="reference" type="text" placeholder="Ex: DOSSIER-001" />
+
+      <label for="statut">Nouveau statut</label>
+      <select id="statut">
+        <option value="En attente">En attente</option>
+        <option value="Vérifié">Vérifié</option>
+        <option value="Anomalie signalée">Anomalie signalée</option>
+        <option value="Validé">Validé</option>
+      </select>
+
+      <label for="commentaire">Commentaire de vérification</label>
+      <textarea id="commentaire" rows="3" placeholder="Saisir le commentaire..."></textarea>
+
+      <button id="btn-enregistrer" type="button" onclick="mettreAJour()">Enregistrer la mise à jour</button>
+      <div id="resultat-action"></div>
+    </div>
+  </div>
+
+  <script>
+    function mettreAJour() {
+      const ref = document.getElementById("reference").value.trim();
+      const statut = document.getElementById("statut").value;
+      const commentaire = document.getElementById("commentaire").value.trim();
+      const box = document.getElementById("resultat-action");
+
+      if (!ref) {
+        box.className = "err";
+        box.textContent = "Erreur : veuillez saisir une référence de dossier.";
+        return;
+      }
+
+      const rows = document.querySelectorAll("#table-dossiers tbody tr");
+      let found = false;
+      rows.forEach((row) => {
+        if (row.cells[0].textContent.trim() === ref) {
+          found = true;
+          row.cells[5].innerHTML = `<span class="badge badge-valide">${statut}</span>`;
+          row.cells[6].textContent = commentaire || "Mis à jour";
+        }
+      });
+
+      if (found) {
+        box.className = "ok";
+        box.textContent = `Dossier ${ref} mis à jour avec le statut "${statut}".`;
+      } else {
+        box.className = "err";
+        box.textContent = `Erreur : dossier ${ref} introuvable.`;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+venv/
+.playwright-browsers/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/browser_profile/
+data/scheduler_browser_profile/
+data/agents.db

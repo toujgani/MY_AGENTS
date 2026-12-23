@@ -1,0 +1,53 @@
+{
+  "actions": [
+    {
+      "name": "mettre_a_jour_dossier_demo",
+      "label": "Mettre à jour un dossier (Portail Démo)",
+      "description": "Remplit la référence du dossier, son nouveau statut et le commentaire de vérification sur le portail de démonstration.",
+      "url_contains": "demo_site.html",
+      "requires_confirmation": true,
+      "parameters": [
+        {
+          "name": "reference",
+          "label": "Référence du dossier",
+          "required": true,
+          "example": "DOSSIER-001"
+        },
+        {
+          "name": "statut",
+          "label": "Nouveau statut",
+          "required": true,
+          "allowed_values": ["En attente", "Vérifié", "Anomalie signalée", "Validé"],
+          "example": "Vérifié"
+        },
+        {
+          "name": "commentaire",
+          "label": "Commentaire de contrôle",
+          "required": true,
+          "example": "Pièces justificatives conformes."
+        }
+      ],
+      "steps": [
+        {
+          "type": "fill",
+          "selector": "#reference",
+          "param": "reference"
+        },
+        {
+          "type": "select",
+          "selector": "#statut",
+          "param": "statut"
+        },
+        {
+          "type": "fill",
+          "selector": "#commentaire",
+          "param": "commentaire"
+        },
+        {
+          "type": "click",
+          "selector": "#btn-enregistrer"
+        }
+      ]
+    }
+  ]
+}

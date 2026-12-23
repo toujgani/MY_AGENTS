@@ -1,0 +1,31 @@
+{
+  "rules": [
+    {
+      "name": "montant_negatif",
+      "label": "Montant négatif détecté",
+      "rule_type": "regex",
+      "pattern": "(?<!\\w)-\\s*\\d[\\d\\s.,]*\\s*(?:DH|MAD|€|\\$)?",
+      "severity": "critical",
+      "enabled": true,
+      "message": "Un montant négatif incohérent a été repéré sur la page."
+    },
+    {
+      "name": "piece_manquante",
+      "label": "Pièce justificative manquante",
+      "rule_type": "contains",
+      "pattern": "Manquant",
+      "severity": "warning",
+      "enabled": true,
+      "message": "Au moins un document obligatoire est signalé comme manquant."
+    },
+    {
+      "name": "anomalie_signalee",
+      "label": "Anomalie déjà présente",
+      "rule_type": "contains",
+      "pattern": "Anomalie",
+      "severity": "warning",
+      "enabled": true,
+      "message": "La page mentionne au moins une anomalie."
+    }
+  ]
+}

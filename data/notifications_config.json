@@ -1,0 +1,14 @@
+{
+  "windows_toast": false,
+  "webhook_enabled": false,
+  "webhook_url": "",
+  "telegram_enabled": false,
+  "telegram_bot_token": "",
+  "telegram_chat_id": "",
+  "email_enabled": false,
+  "smtp_host": "",
+  "smtp_port": 587,
+  "smtp_user": "",
+  "smtp_password_env": "MULTIAGENT_SMTP_PASSWORD",
+  "email_to": ""
+}
